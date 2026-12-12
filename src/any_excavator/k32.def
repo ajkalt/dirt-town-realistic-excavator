@@ -1,0 +1,19 @@
+LIBRARY kernel32.dll
+EXPORTS
+GetModuleHandleW
+GetModuleFileNameW
+GetProcAddress
+VirtualQuery
+GetEnvironmentVariableW
+FindFirstFileW
+FindNextFileW
+FindClose
+CreateDirectoryW
+CopyFileW
+CreateFileW
+ReadFile
+WriteFile
+CloseHandle
+GetFileAttributesExW
+VirtualAlloc
+VirtualFree
