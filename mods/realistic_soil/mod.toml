@@ -1,0 +1,84 @@
+# Realistic Excavator Physics - Soil & Load 1.0.0 (by ignac, MIT licence). Code mod, Mod Loader 2.4+.
+# Install together with the excavator_physics pack (it sets the dirt this mod looks for).
+#   - While you drive an excavator: harder digging dirt (cut 400000; 320000 with the planing bucket). Every other machine
+#     keeps the pack's dirt, so a dozer can still push it.
+#   - While an excavator's bucket is opening to dump: containers let their load go after 20 degrees of tip instead of
+#     the game's 45, so the last soil slides out of the bucket. The rest of the time a dumper keeps its load asleep.
+# Game build 0.2.0 5c25db8fe242 (the dirt part also 0.1.0 9b728dc85f75 and 0.2.0 6567e33bb70c); it switches itself off
+# on any other build. Settings: mod_configs\realistic_soil.ini. Log lines: mods\modloader.log (realistic_soil:).
+# Remove: delete this folder.
+name = "Realistic Excavator Physics - Soil & Load"
+version = "1.0.0"
+author = "ignac"
+loader = "2.4"
+game = ["5c25db8fe242", "9b728dc85f75", "6567e33bb70c"]
+events = ["tick"]
+
+[[setting]]
+name = "excavator names"
+default = "excavator, realistic"
+help = "Which machines count as excavators: a comma list; a machine counts when its name contains any of them (the game's excavator, and Realistic copies made by any_excavator)."
+[[setting]]
+name = "excavator cohesion"
+default = "2.9"
+help = "Dirt cohesion while you drive an excavator."
+[[setting]]
+name = "excavator cut"
+default = "400000"
+help = "Dirt cut strength while you drive an excavator (higher = harder digging)."
+[[setting]]
+name = "excavator shear friction"
+default = "1.8"
+help = "Dirt shear friction while you drive an excavator."
+[[setting]]
+name = "excavator tensile"
+default = "100000"
+help = "Dirt tensile strength while you drive an excavator."
+[[setting]]
+name = "planing cohesion"
+default = "2.9"
+help = "The same with the planing bucket fitted."
+[[setting]]
+name = "planing cut"
+default = "320000"
+help = "Dirt cut strength with the planing bucket fitted."
+[[setting]]
+name = "planing shear friction"
+default = "1.8"
+help = "The same with the planing bucket fitted."
+[[setting]]
+name = "planing tensile"
+default = "100000"
+help = "The same with the planing bucket fitted."
+[[setting]]
+name = "other cohesion"
+default = "2.4"
+help = "Dirt cohesion for every other machine and on foot (the pack's value)."
+[[setting]]
+name = "other cut"
+default = "100000"
+help = "Dirt cut strength for every other machine (the pack's value)."
+[[setting]]
+name = "other shear friction"
+default = "1.6"
+help = "Dirt shear friction for every other machine (the pack's value)."
+[[setting]]
+name = "other tensile"
+default = "100000"
+help = "Dirt tensile strength for every other machine (the pack's value)."
+[[setting]]
+name = "excavator load tilt"
+default = "20"
+help = "Degrees a container must tip before its load lets go, while an excavator bucket is opening to dump. Lower = the bucket empties sooner, but a dumper leaning more than this lets its load go too."
+[[setting]]
+name = "other load tilt"
+default = "45"
+help = "The same the rest of the time (the game's 45: a dumper's load stays put and goes to sleep)."
+[[setting]]
+name = "dump zone degrees"
+default = "25"
+help = "The excavator counts as dumping while its bucket is within this many degrees of fully open (and moving toward open)."
+[[setting]]
+name = "dump hold seconds"
+default = "3"
+help = "How long after the bucket last moved toward open it still counts as dumping (time for the last soil to slide out)."
