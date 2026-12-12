@@ -1,0 +1,55 @@
+# any_excavator 0.8 (EXPERIMENTAL) - part of Realistic Excavator Physics & Soil (by ignac, MIT licence).
+# Code mod for Mod Loader 2.4+, game build 0.2.0 5c25db8fe242 only (it switches itself off on other builds).
+# Brings the physics pack to excavators from other mods in the game's own mod format (MODS button, AppData mods):
+# - Realistic copies: at game start, every excavator mod in the game's mods folder gets a copy next to it,
+#   "<name> (Realistic)", with the pack's values in its files: boom / stick weight (x2400/1330, x1300/885), house balance
+#   (counterweight 19 % nearer the slew centre), stick force x0.5, bucket force x0.3, swing force x0.39, engine power
+#   x0.5, engine load_rpm x1.5, and the bucket profile fix where the bucket uses the game's profile.
+#   The original mod is never changed. A copy is made again when its mod changes. Spawn the (Realistic) one.
+# - While you drive any game-format excavator: a shared pump (combined moves slow down) and pressure rise (rams take
+#   0.3 s to reach speed). F7 switches it on and off.
+# Not possible in that format: teeth, lip bevel, relief_load, ground_hold.
+# Remove: delete this folder (and the *_realistic folders it made in the game's mods folder, if you want them gone).
+name = "Realistic Excavator Physics - any excavator (experimental)"
+version = "0.8"
+author = "ignac"
+loader = "2.4"
+game = ["5c25db8fe242"]
+events = ["tick"]
+
+[[setting]]
+name = "leave alone"
+default = ""
+help = "Machine names (or parts of names), comma separated, that keep their own hydraulics. Example: longue, digger"
+[[setting]]
+name = "realistic copies"
+default = "true"
+help = "true: make a (Realistic) copy of every excavator mod in the game's mods folder at game start. false: no new copies (made ones stay; delete their _realistic folders to remove them)."
+[[setting]]
+name = "boom force"
+default = "1"
+help = "Original game-format excavators: the boom ram's force limit times this (0.05 to 3; 1 = the mod's own)."
+[[setting]]
+name = "stick force"
+default = "1"
+help = "Original game-format excavators: the stick ram's force limit times this (the pack's ratio is 0.5)."
+[[setting]]
+name = "bucket force"
+default = "1"
+help = "Original game-format excavators: the bucket ram's force limit times this (the pack's ratio is 0.3)."
+[[setting]]
+name = "swing force"
+default = "0.39"
+help = "Original game-format excavators: the swing's torque limit times this (the pack's ratio is 0.39)."
+[[setting]]
+name = "pump share"
+default = "1.4"
+help = "How much oil the pump gives, in full-speed rams. Moving more than this at once slows every ram by the same share. Lower = heavier; 5 = off."
+[[setting]]
+name = "pressure rise s"
+default = "0.3"
+help = "Seconds a ram takes from 30 % to full speed after it starts (0 = off)."
+[[setting]]
+name = "hydraulics key"
+default = "F7"
+help = "Switches the shared pump and pressure rise on and off while you drive, to compare with the mod's own."
