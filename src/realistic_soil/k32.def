@@ -1,0 +1,11 @@
+LIBRARY kernel32.dll
+EXPORTS
+GetModuleHandleW
+GetModuleFileNameW
+GetProcAddress
+VirtualQuery
+CreateThread
+CloseHandle
+GetTickCount64
+ReadProcessMemory
+GetCurrentProcess
