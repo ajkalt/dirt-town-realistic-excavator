@@ -1,0 +1,271 @@
+# Realistic Excavator Physics & Soil 1.0.0 for Dirt Town 0.2.0 - by ignac, MIT licence
+# Needs Dirt Town Mod Loader 2.4.0 or newer.
+#
+# Key-level edits to the game's own files, applied in memory by the Mod Loader at start (the game's files on disk are
+# never changed). Each edit is skipped and logged when its text is not found, so a game update cannot break the game:
+# at worst some edits stop applying until this mod is updated.
+#
+#   Soil (every machine): dirt that slumps to a lower slope (38 deg) and slides off steel more easily, a fuller bucket
+#                         load, dumped soil that joins the ground sooner, a lighter grain solver for frame rate.
+#   Excavator (the game's own): half the pump power and a slower pressure rise, so it lugs under load; weaker stick and
+#                         bucket rams; heavier boom and stick; a balance that tips a little with a full bucket at full
+#                         reach; a swing that coasts; thinner tapered teeth; a bucket floor and lip that let the last
+#                         soil slide out; blue house paint.
+#   Planing bucket:       the cutting blade no longer sticks out past the sides.
+#   Flight sticks:        a progressive response curve (1.6, the game's own setting; gamepads already use 1.5).
+#
+# Install realistic_soil (in this download) with it: harder digging dirt under the excavator only, and a bucket that
+# lets its last soil go when you dump while a dumper keeps its load asleep.
+# Turn off: put _ in front of the folder name, or delete it. Restart the game after any change.
+name = "Realistic Excavator Physics & Soil"
+version = "1.0.0"
+author = "ignac"
+loader = "2.4"
+description = "Realistic excavator hydraulics, bucket and soil physics, as key-level edits that work alongside other mods."
+
+[[site_edit]]
+file = "grains.toml"
+find = 'carry_share = 0.5'
+replace = 'carry_share = 0.75'
+
+
+
+
+
+[[site_edit]]
+file = "materials/materials.toml"
+find = 'eject_settle_speed = 1.0'
+replace = 'eject_settle_speed = 3.0'
+
+[[site_edit]]
+file = "materials/materials.toml"
+find = '''name = "dirt"
+repose_deg = 50.0
+slide_deg = 28.0
+cohesion = 1.2
+rate = 1.0'''
+replace = '''name = "dirt"
+repose_deg = 38.0
+slide_deg = 28.0
+cohesion = 2.4
+rate = 1.0'''
+
+[[site_edit]]
+file = "materials/materials.toml"
+find = '''bearing = 410000
+bearing_top = 0.5
+bearing_full_m = 0.15
+bearing_gain = 200000
+cut = 100000
+wet_bearing = 0.35
+undrained = true
+swell = 0.25
+shear_friction = 1.0
+shear_friction_wet = 0.3
+tensile = 25000'''
+replace = '''bearing = 410000
+bearing_top = 0.5
+bearing_full_m = 0.15
+bearing_gain = 200000
+cut = 100000
+wet_bearing = 0.35
+undrained = true
+swell = 0.25
+shear_friction = 1.6
+shear_friction_wet = 0.3
+tensile = 100000'''
+
+[[site_edit]]
+file = "materials/materials.toml"
+find = '''compact_pressure = 55000
+grain_friction = 0.85
+grain_friction_dynamic = 0.68
+grain_rolling = 1.11'''
+replace = '''compact_pressure = 55000
+grain_friction = 0.45
+grain_friction_dynamic = 0.35
+grain_rolling = 0.35'''
+
+[[site_edit]]
+file = "materials/materials.toml"
+find = 'grain_cohesion = 4.0'
+replace = 'grain_cohesion = 0.5'
+
+[[site_edit]]
+file = "grains.toml"
+find = 'wall_correction = 0.10'
+replace = 'wall_correction = 0.20'
+
+[[site_edit]]
+file = "grains.toml"
+find = '''substeps = 8
+bonded_substeps = 8
+iterations = 4'''
+replace = '''substeps = 6
+bonded_substeps = 6
+iterations = 3'''
+
+[[site_edit]]
+file = "machines/excavator.toml"
+find = 'house_com = [0.0, 1.1253, -1.5066]'
+replace = 'house_com = [0, 1.1253, -1.22]'
+
+[[site_edit]]
+file = "machines/excavator.toml"
+find = 'ground_hold = 2.0'
+replace = 'ground_hold = 0.5'
+
+[[site_edit]]
+file = "machines/excavator.toml"
+find = 'load_rpm = 400'
+replace = 'load_rpm = 600'
+
+[[site_edit]]
+file = "machines/excavator.toml"
+find = '''rise_s = 0.15
+pump_power = 161000
+pump_s = 0.15'''
+replace = '''rise_s = 0.3
+pump_power = 80500
+pump_s = 0.3'''
+
+[[site_edit]]
+file = "machines/excavator.toml"
+find = '''slew_torque = 373957.5
+slew_brake = 2000000'''
+replace = '''slew_torque = 145000
+slew_brake = 600000'''
+
+[[site_edit]]
+file = "machines/excavator.toml"
+find = '''stick_force = 97648
+bucket_force = 191700'''
+replace = '''stick_force = 48824
+bucket_force = 57510'''
+
+[[site_edit]]
+file = "machines/excavator.toml"
+find = '''boom_mass = 1330
+stick_mass = 885'''
+replace = '''boom_mass = 2400
+stick_mass = 1300'''
+
+[[site_edit]]
+file = "machines/excavator.toml"
+find = 'relief_load = 2.0'
+replace = 'relief_load = 1.4'
+
+[[site_edit]]
+file = "machines/excavator.toml"
+find = 'tooth_thickness = 0.0339'
+replace = 'tooth_thickness = 0.02'
+
+[[site_edit]]
+file = "machines/excavator.toml"
+find = 'tooth_bevel = 0.10'
+replace = 'tooth_bevel = 0.18'
+
+[[site_edit]]
+file = "machines/excavator.toml"
+find = '''cab_seat = [0.9085, 1.8259, 0.3384]
+color = [0.88, 0.62, 0.10]'''
+replace = '''cab_seat = [0.9085, 1.8259, 0.3384]
+color = [0.18, 0.42, 0.78]'''
+
+[[site_edit]]
+file = "machines/excavator.toml"
+find = 'house = [0.88, 0.62, 0.10]'
+replace = 'house = [0.18, 0.42, 0.78]'
+
+[[site_edit]]
+file = "machines/planing_bucket.toml"
+find = 'sharpness = 0.02'
+replace = 'sharpness = 0.003'
+
+[[site_edit]]
+file = "machines/planing_bucket.toml"
+find = '''shell = [
+  [0.0000, 0.2993, 0.0675, 1.1300, 0.0177, 0.2403, -100.1300],
+  [0.0000, 0.7271, 0.0277, 1.1300, 0.0152, 0.1882, -89.9041],
+  [0.0000, 0.9327, 0.0321, 1.1300, 0.0152, 0.0139, -74.9545],
+  [0.0000, 0.9696, 0.0539, 1.1300, 0.0152, 0.0231, -49.4553],
+  [0.0000, 1.0353, 0.1736, 1.1300, 0.0152, 0.1087, -23.9547],
+  [0.0000, 1.0734, 0.3104, 1.1300, 0.0234, 0.0221, 32.4851],
+  [0.0000, 1.0656, 0.4815, 1.1300, 0.0234, 0.1651, -0.1440],
+  [0.0000, 1.0235, 0.7496, 1.1300, 0.0236, 0.1020, 23.5409],
+  [0.0000, 0.8400, 0.9588, 1.1300, 0.0237, 0.1725, 51.9092],
+  [0.0000, 0.6676, 1.0840, 1.1300, 0.0237, 0.0364, 63.4525],
+  [0.0000, 0.1993, 1.2065, 1.1300, 0.0237, 0.4432, 76.3772],
+  [0.0000, -0.3375, 1.3238, 1.1865, 0.0226, 0.1062, 76.3778],
+  [1.1130, 0.5700, 0.4465, 0.0169, 0.4300, 0.4035, 0.0000],
+  [1.1130, 0.2992, 1.0108, 0.0169, 0.1730, 0.3000, 76.3772],
+  [1.1130, -0.0831, 1.1079, 0.0169, 0.0920, 0.1250, 48.0909],
+  [1.1130, 0.5017, 0.5852, 0.0169, 0.5090, 0.1250, 51.9092],
+  [1.1130, 0.2482, 0.8628, 0.0169, 0.2300, 0.2000, 25.6045],
+  [1.1130, -0.2626, 1.2072, 0.0169, 0.0460, 0.0750, 48.0909],
+  [1.1130, 0.5515, 0.1750, 0.0169, 0.4915, 0.0750, 0.0000],
+  [1.1130, -0.0807, 1.1769, 0.0169, 0.1010, 0.1250, 76.3772],
+  [1.1130, 0.7136, 0.4422, 0.0169, 0.3585, 0.1250, -0.1440],
+  [1.1130, 0.4861, 0.7206, 0.0169, 0.4125, 0.0364, 63.4525],
+  [-1.1130, 0.5700, 0.4465, 0.0169, 0.4300, 0.4035, 0.0000],
+  [-1.1130, 0.2992, 1.0108, 0.0169, 0.1730, 0.3000, 76.3772],
+  [-1.1130, -0.0831, 1.1079, 0.0169, 0.0920, 0.1250, 48.0909],
+  [-1.1130, 0.5017, 0.5852, 0.0169, 0.5090, 0.1250, 51.9092],
+  [-1.1130, 0.2482, 0.8628, 0.0169, 0.2300, 0.2000, 25.6045],
+  [-1.1130, -0.2626, 1.2072, 0.0169, 0.0460, 0.0750, 48.0909],
+  [-1.1130, 0.5515, 0.1750, 0.0169, 0.4915, 0.0750, 0.0000],
+  [-1.1130, -0.0807, 1.1769, 0.0169, 0.1010, 0.1250, 76.3772],
+  [-1.1130, 0.7136, 0.4422, 0.0169, 0.3585, 0.1250, -0.1440],
+  [-1.1130, 0.4861, 0.7206, 0.0169, 0.4125, 0.0364, 63.4525],
+]'''
+replace = '''shell = [
+  [0.0000, 0.2993, 0.0675, 1.1300, 0.0350, 0.2403, -100.1300],
+  [0.0000, 0.7271, 0.0277, 1.1300, 0.0350, 0.1882, -89.9041],
+  [0.0000, 0.9327, 0.0321, 1.1300, 0.0350, 0.0139, -74.9545],
+  [0.0000, 0.9696, 0.0539, 1.1300, 0.0350, 0.0231, -49.4553],
+  [0.0000, 1.0353, 0.1736, 1.1300, 0.0350, 0.1087, -23.9547],
+  [0.0000, 1.0734, 0.3104, 1.1300, 0.0350, 0.0221, 32.4851],
+  [0.0000, 1.0656, 0.4815, 1.1300, 0.0350, 0.1651, -0.1440],
+  [0.0000, 1.0235, 0.7496, 1.1300, 0.0350, 0.1020, 23.5409],
+  [0.0000, 0.8400, 0.9588, 1.1300, 0.0350, 0.1725, 51.9092],
+  [0.0000, 0.6676, 1.0840, 1.1300, 0.0350, 0.0364, 63.4525],
+  [0.0000, 0.1993, 1.2065, 1.1300, 0.0350, 0.4432, 76.3772],
+  [0.0000, -0.3375, 1.3238, 1.1300, 0.0226, 0.1062, 76.3778],
+  [1.1311, 0.5700, 0.4465, 0.0350, 0.4300, 0.4035, 0.0000],
+  [1.1311, 0.2992, 1.0108, 0.0350, 0.1730, 0.3000, 76.3772],
+  [1.1311, -0.0831, 1.1079, 0.0350, 0.0920, 0.1250, 48.0909],
+  [1.1311, 0.5017, 0.5852, 0.0350, 0.5090, 0.1250, 51.9092],
+  [1.1311, 0.2482, 0.8628, 0.0350, 0.2300, 0.2000, 25.6045],
+  [1.1311, -0.2626, 1.2072, 0.0350, 0.0460, 0.0750, 48.0909],
+  [1.1311, 0.5515, 0.1750, 0.0350, 0.4915, 0.0750, 0.0000],
+  [1.1311, -0.0807, 1.1769, 0.0350, 0.1010, 0.1250, 76.3772],
+  [1.1311, 0.7136, 0.4422, 0.0350, 0.3585, 0.1250, -0.1440],
+  [1.1311, 0.4861, 0.7206, 0.0350, 0.4125, 0.0364, 63.4525],
+  [-1.1311, 0.5700, 0.4465, 0.0350, 0.4300, 0.4035, 0.0000],
+  [-1.1311, 0.2992, 1.0108, 0.0350, 0.1730, 0.3000, 76.3772],
+  [-1.1311, -0.0831, 1.1079, 0.0350, 0.0920, 0.1250, 48.0909],
+  [-1.1311, 0.5017, 0.5852, 0.0350, 0.5090, 0.1250, 51.9092],
+  [-1.1311, 0.2482, 0.8628, 0.0350, 0.2300, 0.2000, 25.6045],
+  [-1.1311, -0.2626, 1.2072, 0.0350, 0.0460, 0.0750, 48.0909],
+  [-1.1311, 0.5515, 0.1750, 0.0350, 0.4915, 0.0750, 0.0000],
+  [-1.1311, -0.0807, 1.1769, 0.0350, 0.1010, 0.1250, 76.3772],
+  [-1.1311, 0.7136, 0.4422, 0.0350, 0.3585, 0.1250, -0.1440],
+  [-1.1311, 0.4861, 0.7206, 0.0350, 0.4125, 0.0364, 63.4525],
+]'''
+
+[[site_edit]]
+file = "machines/excavator.toml"
+find = '[1.4017, 0.48]'
+replace = '[1.4017, 0.3355]'
+
+[[site_edit]]
+file = "machines/excavator.toml"
+find = 'lip_bevel = 0.12'
+replace = 'lip_bevel = 0.0'
+
+[[site_edit]]
+file = "controls.toml"
+find = """deadzone = 0.05
+curve = 1.0"""
+replace = """deadzone = 0.05
+curve = 1.6"""
