@@ -1,0 +1,8 @@
+# build output
+*.obj
+*.lib
+# game logs and saves
+modloader.log
+*.log
+# generated Realistic copies of other people's mods
+*_realistic/
